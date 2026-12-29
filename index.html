@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mera Data</title>
+<meta name="claude:search" content="A private notebook for saving your own records. Add entries with a title, category and details, then search, filter, edit or delete them. Black and green hacker terminal style; a personal data keeper or notes app.">
+<style>
+:root{--bg:#050a07;--card:#0a130e;--ink:#c8f7d4;--soft:#72a883;--line:#1f4a2e;--acc:#35f06b;--bad:#ff6b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) repeating-linear-gradient(transparent 0 3px,#35f06b08 3px 4px);color:var(--ink);font:15px/1.55 "JetBrains Mono",ui-monospace,Consolas,monospace}
+main{max-width:720px;margin:auto;padding:24px 16px}
+h1{margin:0;font-size:1.8rem;color:var(--acc);text-shadow:0 0 12px #35f06b80}
+h1::before{content:"> "}
+h1::after{content:"_";animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){h1::after{animation:none}}
+p{margin:4px 0 16px;color:var(--soft)}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:10px;width:100%}
+::placeholder{color:var(--soft)}
+button{width:auto;cursor:pointer;color:var(--acc)}
+button:hover{border-color:var(--acc)}
+.main{background:var(--acc);color:#03140a;border-color:var(--acc);font-weight:700}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+fieldset{border:1px solid var(--line);background:var(--card);padding:16px;margin:0 0 24px;display:grid;gap:10px;box-shadow:0 0 24px #35f06b1a}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#filter{max-width:190px}#q{flex:1;width:auto;min-width:160px}
+article{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);padding:12px 14px;margin-top:10px;overflow-wrap:anywhere}
+article h2{margin:0;font-size:1.05rem;color:var(--acc)}
+article h2::before{content:"$ "}
+article small{color:var(--soft)}
+article div.t{white-space:pre-wrap;margin:6px 0 10px}
+.del{color:var(--bad)}
+#msg{min-height:1.5em;margin:10px 0;color:var(--soft)}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+header p{margin:0;font-size:.85rem}
+#gate{border:1px solid var(--acc);background:var(--card);padding:24px 16px;max-width:380px;margin:32px auto;display:grid;gap:10px;box-shadow:0 0 40px #35f06b26}
+#gate button{width:100%}
+#gate p{margin:0}
+#stats{display:flex;gap:8px;margin-bottom:16px}
+#stats div{flex:1;border:1px solid var(--line);background:var(--card);padding:8px 10px;color:var(--soft);font-size:.8rem}
+#stats b{display:block;font-size:1.4rem;color:var(--acc)}
+#clock{align-self:center;color:var(--soft);font-size:.85rem}
+#sort{max-width:190px}
+#chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#chips button{padding:4px 10px;font-size:.8rem}
+article.pin{border-color:var(--acc);box-shadow:0 0 18px #35f06b33}
+@media (max-width:600px){
+main{padding:14px 12px}
+h1{font-size:1.4rem}
+input,select,textarea{font-size:16px}
+button{min-height:44px}
+.row>*,#filter,#q{flex:1 1 100%;width:100%;max-width:none}
+article .row>*{flex:1 1 0}
+#stats div{padding:6px 8px;font-size:.72rem}
+}
+article.done h2,article.done div.t{text-decoration:line-through;opacity:.6}
+.late{color:var(--bad)}
+#theme{width:auto}
+progress{width:100%;height:8px;accent-color:var(--acc)}
+#ok{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--acc);font-size:1.4rem;z-index:5}
+#count,.hint{color:var(--soft);font-size:.8rem}
+article img,#prev{max-width:100%;max-height:260px;display:block;margin:8px 0}
+details{border:1px solid var(--line);background:var(--card);padding:12px;margin-bottom:16px}
+summary{cursor:pointer;color:var(--acc)}
+details .row{margin-top:8px}
+#stime{width:auto}#stask{flex:1;width:auto;min-width:140px}
+#alarm{border:1px solid var(--acc);color:var(--acc);padding:10px;margin-bottom:12px}
+header,header .row{flex-wrap:wrap}
+main{padding-bottom:90px}
+#botbtn{position:fixed;right:14px;bottom:0;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;font-size:1.7rem;border:2px solid var(--acc);z-index:3}
+#bot{position:fixed;right:10px;left:10px;bottom:0;margin:0 0 calc(82px + env(safe-area-inset-bottom,0px)) auto;max-width:380px;background:var(--card);border:1px solid var(--acc);padding:10px;z-index:3}
+#blog{height:220px;max-height:35vh;overflow-y:auto;white-space:pre-wrap;margin-bottom:8px}
+#blog div{margin-bottom:8px}#blog .me{color:var(--soft);text-align:right}
+#bin{flex:1;width:auto;min-width:0;font-size:16px}
+#bot .row{flex-wrap:nowrap}#bot .row button{flex:0 0 auto;width:auto}
+#mins,#na,#nb{width:90px;flex:1}#op{width:70px}#hello{color:var(--acc);margin:0 0 12px}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>mera_data</h1><p>secure personal vault</p></div><div class="row"><span id="clock"></span><select id="theme" aria-label="Rang"><option value="">Green</option><option value="#3fd8ff">Blue</option><option value="#ffb52e">Amber</option></select><button id="chg" hidden>Passcode badlein</button><button id="lockbtn" hidden>Lock karein</button></div></header>
+<div id="gate">
+<p id="gtext">Connect ho raha hai…</p>
+<input id="pin" type="password" placeholder="Passcode" aria-label="Passcode" autocomplete="off" disabled>
+<input id="pin2" type="password" placeholder="Passcode dobara" aria-label="Passcode dobara" autocomplete="off" hidden>
+<button class="main" id="unlock" disabled>Unlock</button>
+<button id="fp" hidden>Fingerprint se kholein</button>
+<p id="gmsg" role="alert"></p>
+</div>
+<div id="app" hidden>
+<p id="hello"></p>
+<div id="stats"><div><b id="n">0</b>Total entries</div><div><b id="w">0</b>Is hafte</div><div><b id="k">0</b>Categories</div></div>
+<progress id="bar" max="100" value="0" aria-label="Mukammal kaam"></progress>
+<p><span id="pct"></span></p>
+<p class="hint">Shortcuts: / search, n nayi entry, Esc lock</p>
+<p>Passwords ya bank card numbers na likhein.</p>
+<div id="alarm" role="alert" hidden></div>
+<details><summary>Rozana schedule</summary><div class="row"><input id="stime" type="time" aria-label="Waqt"><input id="stask" placeholder="Kaam" aria-label="Kaam" maxlength="120"><button id="sadd">Add</button></div><div id="slist"></div></details>
+<details><summary>Naam mode</summary><div class="row"><input id="nm" placeholder="Apna naam" aria-label="Apna naam" maxlength="30"><button id="nmsave">Naam save karein</button></div></details>
+<details><summary>Tools: timer, tasbeeh, calculator</summary>
+<div class="row"><input id="mins" type="number" min="1" max="180" value="25" aria-label="Minute"><button id="tgo">Study timer shuru</button><button id="tstop">Rokein</button><span id="tleft"></span></div>
+<div class="row"><button id="tas">Tasbeeh: 0</button><button id="tasr">Reset</button></div>
+<div class="row"><input id="na" type="number" aria-label="Pehla number"><select id="op" aria-label="Amal"><option>+</option><option>-</option><option>×</option><option>÷</option></select><input id="nb" type="number" aria-label="Doosra number"><span id="res">=</span></div>
+</details>
+<fieldset id="form" disabled>
+<input id="title" placeholder="Title" aria-label="Title" maxlength="120">
+<select id="cat" aria-label="Category"></select>
+<textarea id="text" rows="4" placeholder="Tafseel" aria-label="Tafseel" maxlength="5000"></textarea>
+<select id="pri" aria-label="Priority"><option value="1">Normal priority</option><option value="2">High priority</option><option value="0">Low priority</option></select>
+<span id="count"></span>
+<label for="due">Aakhri tareekh (zaroori nahi)</label><input id="due" type="date">
+<label for="photo">Photo</label><input id="photo" type="file" accept="image/*">
+<img id="prev" alt="Chuni hui photo" hidden><button id="nopic" hidden>Photo hatayein</button>
+<button id="mic" hidden>Bol kar likhein</button>
+<div class="row"><button class="main" id="save">Save karein</button><button id="cancel" hidden>Cancel</button></div>
+</fieldset>
+<div class="row"><input id="q" placeholder="Search" aria-label="Search"><select id="filter" aria-label="Category filter"></select></div>
+<div class="row" style="margin-top:8px"><select id="sort" aria-label="Tarteeb"><option value="new">Naye pehle</option><option value="old">Purane pehle</option><option value="az">Title A se Z</option><option value="pri">Priority</option></select></div>
+<div id="chips"></div>
+<div id="msg" role="status">Load ho raha hai…</div>
+<button id="undo" hidden>Delete wapas laayein</button>
+<div id="list"></div>
+<button id="botbtn" aria-label="Robot assistant">🤖</button>
+<div id="bot" hidden><div id="blog" aria-live="polite"></div><div class="row"><input id="bin" placeholder="Robot se poochein" aria-label="Robot se poochein"><button id="bmic" aria-label="Bol kar poochein" hidden>🎤</button><button id="bsend">Bhejein</button></div></div>
+<div class="row" style="margin-top:20px"><button id="fpset">Fingerprint set karein</button><button id="exp">Backup download</button><button id="imp">Backup restore</button><input id="file" type="file" accept=".json" hidden></div>
+</div>
+</main>
+<script>
+(()=>{
+  const KEY="mera_data_v1";let cb;
+  const read=()=>JSON.parse(localStorage.getItem(KEY)||"{}");
+  const emit=()=>cb&&cb({docs:Object.entries(read()).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}});
+  const change=f=>{const d=read();f(d);localStorage.setItem(KEY,JSON.stringify(d));emit()};
+  const col={
+    doc:id=>({set:async v=>change(d=>d[id]=v),delete:async()=>change(d=>delete d[id])}),
+    onSnapshot:(ok,bad)=>{cb=ok;try{emit()}catch(e){bad(e)}}
+  };
+  window.claude={use:async n=>n==="db"?{collection:()=>col}:{id:async()=>"me"}};
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const cats=["Zaati","College","Trading","Business","Gym","Deegar"];
+for(const c of cats)$("cat").add(new Option(c));
+$("filter").add(new Option("Sab categories",""));
+for(const c of cats)$("filter").add(new Option(c));
+let col,sched=[],pic="",items=[],edit=null,lock=null,open=false,idle;
+const say=t=>$("msg").textContent=t;
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function draw(){
+  if(!open){$("list").replaceChildren();return}
+  drawSched();
+  $("n").textContent=items.length;
+  $("w").textContent=items.filter(i=>Date.now()-i.at<6048e5).length;
+  $("k").textContent=new Set(items.map(i=>i.cat)).size;
+  const q=$("q").value.toLowerCase(),f=$("filter").value;
+  const show=items.filter(i=>(!f||i.cat===f)&&(i.title+" "+i.text).toLowerCase().includes(q));
+  const so=$("sort").value;
+  show.sort((a,b)=>!!b.pin-!!a.pin||(so==="pri"?(b.pri??1)-(a.pri??1):so==="az"?a.title.localeCompare(b.title):so==="old"?a.at-b.at:b.at-a.at));
+  const dc=items.filter(i=>i.done).length,pc=items.length?Math.round(dc/items.length*100):0;
+  $("bar").value=pc;$("pct").textContent=dc+" mukammal ("+pc+"%)";
+  $("chips").replaceChildren(...cats.filter(c=>items.some(i=>i.cat===c)).map(c=>{
+    const x=el("button",c+" ("+items.filter(i=>i.cat===c).length+")");
+    x.onclick=()=>{$("filter").value=$("filter").value===c?"":c;draw()};return x;
+  }));
+  $("list").replaceChildren(...show.map(i=>{
+    const a=el("article",""),r=el("div","","row");
+    const e=el("button","Edit"),d=el("button","Delete","del");
+    e.onclick=()=>{edit=i.id;$("title").value=i.title;$("due").value=i.due||"";$("pri").value=i.pri??1;setPic(i.img||"");$("cat").value=i.cat;$("text").value=i.text;$("cancel").hidden=false;$("title").focus()};
+    d.onclick=async()=>{
+      if(d.textContent==="Delete"){d.textContent="Pakka delete?";return}
+      try{const {id,...v}=i;await col.doc(id).delete();gone={id,v};$("undo").hidden=false;if(edit===i.id)reset()}catch{say("Delete nahi hua, dobara koshish karein.")}
+    };
+    const pn=el("button",i.pin?"Unpin":"Pin"),cp=el("button","Copy");
+    pn.onclick=async()=>{const {id,...v}=i;try{await col.doc(id).set({...v,pin:!v.pin})}catch{say("Pin nahi hua.")}};
+    cp.onclick=async()=>{try{await navigator.clipboard.writeText(i.title+"\n"+i.text);cp.textContent="Copy ho gaya"}catch{cp.textContent="Copy nahi hua"}};
+    const dn=el("button",i.done?"Wapas kholein":"Done");
+    dn.onclick=async()=>{const {id,...v}=i;try{await col.doc(id).set({...v,done:!v.done})}catch{say("Update nahi hua.")}};
+    a.className=(i.pin?"pin ":"")+(i.done?"done":"");
+    r.append(dn);
+    const sp=el("button","Sunao");
+    sp.onclick=()=>{if(!window.speechSynthesis)return say("Is browser mein awaaz nahi chalti.");speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(i.title+". "+i.text))};
+    r.append(sp,pn,cp,e,d);
+    const today=new Date().toLocaleDateString("en-CA");
+    a.append(el("h2",i.title),...(i.due?[el("div","Due: "+i.due.split("-").reverse().join("/"),!i.done&&i.due<=today?"late":"")]:[]),el("small",(i.pri===2?"High priority, ":i.pri===0?"Low priority, ":"")+i.cat+", "+new Date(i.at).toLocaleDateString("en-GB")),el("div",i.text,"t"),...(String(i.img||"").startsWith("data:image/")?[Object.assign(new Image(),{src:i.img,alt:i.title})]:[]),r);
+    return a;
+  }));
+  say(show.length?show.length+" entries":items.length?"Koi match nahi mila.":"Abhi kuch save nahi hai. Upar se pehli entry add karein.");
+}
+function reset(){edit=null;$("title").value=$("text").value=$("due").value="";$("pri").value="1";$("count").textContent="";setPic("");$("cancel").hidden=true}
+$("cancel").onclick=reset;
+$("text").oninput=()=>$("count").textContent=$("text").value.length+" / 5000";
+addEventListener("keydown",e=>{
+  if(!open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Escape")$("lockbtn").click();
+  else if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  else if(e.key==="/"){e.preventDefault();$("q").focus()}
+  else if(e.key==="n"){e.preventDefault();$("title").focus()}
+});
+let gone;
+$("undo").onclick=async()=>{try{await col.doc(gone.id).set(gone.v);$("undo").hidden=true}catch{say("Wapas nahi aaya.")}};
+const paint=c=>{const r=document.documentElement.style;c?r.setProperty("--acc",c):r.removeProperty("--acc")};
+$("theme").onchange=()=>{paint($("theme").value);try{localStorage.setItem("mera_theme",$("theme").value)}catch{}};
+try{$("theme").value=localStorage.getItem("mera_theme")||"";paint($("theme").value)}catch{}
+$("q").oninput=$("filter").onchange=$("sort").onchange=()=>{if(col)draw()};
+$("save").onclick=async()=>{
+  const title=$("title").value.trim();
+  if(!title){say("Pehle title likhein.");return}
+  const data={title,cat:$("cat").value,text:$("text").value,due:$("due").value,img:pic,pri:Number($("pri").value),at:Date.now()};
+  const old=items.find(i=>i.id===edit);if(old){data.at=old.at;data.pin=!!old.pin;data.done=!!old.done}
+  $("save").disabled=true;
+  try{await (edit?col.doc(edit):col.doc(crypto.randomUUID())).set(data);reset()}
+  catch{say("Save nahi hua. Aapka likha hua yahin hai, dobara koshish karein.")}
+  $("save").disabled=false;
+};
+$("exp").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify([...items,...sched])],{type:"application/json"}));
+  a.download="mera-data-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  try{
+    for(const x of JSON.parse(await $("file").files[0].text())){
+      if(typeof x.title!=="string"||!x.id||x.id==="lock")continue;
+      await col.doc(String(x.id)).set(x.kind==="sched"?{kind:"sched",time:String(x.time),title:x.title}:{img:String(x.img||""),title:x.title,cat:String(x.cat),text:String(x.text||""),at:Number(x.at)||Date.now(),pin:!!x.pin,done:!!x.done,pri:Number(x.pri??1),due:String(x.due||"")});
+    }
+    say("Backup restore ho gaya.");
+  }catch{say("Ye backup file sahi nahi hai.")}
+  $("file").value="";
+};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hash(pin,salt){
+  const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new TextEncoder().encode(salt),iterations:150000},k,256));
+}
+function show(v){
+  open=v;if(!v){$("bot").hidden=true;$("blog").replaceChildren()}if(!v){window.speechSynthesis?.cancel();$("alarm").hidden=true}$("app").hidden=$("lockbtn").hidden=$("chg").hidden=!v;$("gate").hidden=v;
+  $("pin").value=$("pin2").value=$("gmsg").textContent="";
+  draw();if(v)arm();else clearTimeout(idle);
+}
+function arm(){clearTimeout(idle);if(open)idle=setTimeout(()=>show(false),3e5)}
+for(const ev of ["pointerdown","keydown","scroll"])addEventListener(ev,arm,{passive:true});
+$("lockbtn").onclick=()=>{show(false);gate()};
+$("chg").onclick=()=>{lock=null;show(false);gate()};
+setInterval(()=>$("clock").textContent=new Date().toLocaleTimeString("en-GB"),1000);
+function gate(){
+  $("gtext").textContent=lock?"Vault locked hai. Passcode likhein.":"Naya passcode banayein (kam az kam 4 characters).";
+  $("pin2").hidden=!!lock;$("unlock").textContent=lock?"Unlock":"Lock set karein";
+  $("pin").disabled=$("unlock").disabled=false;
+}
+$("unlock").onclick=async()=>{
+  const pin=$("pin").value,err=t=>$("gmsg").textContent=t;
+  if(!lock&&pin.length<4)return err("Passcode chhota hai.");
+  if(!lock&&pin!==$("pin2").value)return err("Dono passcode match nahi karte.");
+  $("unlock").disabled=true;
+  try{
+    if(lock){if(await hash(pin,lock.salt)===lock.hash){show(true);const o=document.createElement("div");o.id="ok";o.textContent="> Access granted";document.body.append(o);setTimeout(()=>o.remove(),700)}else{err("Ghalat passcode.");await new Promise(r=>setTimeout(r,1500))}}
+    else{const salt=crypto.randomUUID(),h=await hash(pin,salt);await col.doc("lock").set({salt,hash:h});lock={salt,hash:h};gate();show(true)}
+  }catch{err("Nahi hua, dobara koshish karein.")}
+  $("unlock").disabled=false;
+};
+$("pin").onkeydown=$("pin2").onkeydown=e=>{if(e.key==="Enter"&&!$("unlock").disabled)$("unlock").click()};
+function setPic(v){pic=v;$("prev").src=v;$("prev").hidden=$("nopic").hidden=!v;if(!v)$("photo").value=""}
+$("nopic").onclick=()=>setPic("");
+$("photo").onchange=()=>{
+  const f=$("photo").files[0];if(!f)return;
+  const rd=new FileReader(),bad=()=>say("Ye photo load nahi hui.");
+  rd.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    setPic(c.toDataURL("image/jpeg",.6));
+  };im.onerror=bad;im.src=rd.result};
+  rd.onerror=bad;rd.readAsDataURL(f);
+};
+function drawSched(){
+  $("slist").replaceChildren(...[...sched].sort((a,b)=>a.time.localeCompare(b.time)).map(t=>{
+    const r=el("div","","row"),d=el("button","Hatayein","del");
+    d.onclick=async()=>{try{await col.doc(t.id).delete()}catch{say("Delete nahi hua.")}};
+    r.append(el("span",t.time+"  "+t.title),d);return r;
+  }));
+}
+$("sadd").onclick=async()=>{
+  const time=$("stime").value,title=$("stask").value.trim();
+  if(!time||!title)return say("Waqt aur kaam dono likhein.");
+  try{await col.doc(crypto.randomUUID()).set({kind:"sched",time,title});$("stask").value=""}catch{say("Schedule save nahi hua.")}
+};
+let rung="";
+setInterval(()=>{
+  const now=new Date().toTimeString().slice(0,5);
+  if(!open||rung===now)return;
+  const due=sched.filter(t=>t.time===now);if(!due.length)return;
+  rung=now;const msg=due.map(t=>t.title).join(", ");
+  $("alarm").textContent="Waqt ho gaya: "+msg;$("alarm").hidden=false;
+  if(window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance(msg));
+  setTimeout(()=>$("alarm").hidden=true,6e4);
+},5000);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){$("mic").hidden=false;$("mic").onclick=()=>{
+  const r=new SR();r.lang="ur-PK";
+  r.onresult=e=>$("text").value+=(($("text").value&&" ")||"")+e.results[0][0].transcript;
+  r.onerror=()=>say("Mic nahi chala. Browser mein mic ki ijazat check karein.");
+  try{r.start();say("Boliye…")}catch{say("Mic nahi chala.")}
+}}
+function bubble(t,c){const d=el("div",t,c);$("blog").append(d);$("blog").scrollTop=1e6}
+async function answer(q){
+  const t=q.toLowerCase(),list=a=>a.map(i=>"- "+i.title).join("\n");
+  if(t.startsWith("add ")){
+    const title=q.slice(4).trim().slice(0,120);if(!title)return "Add ke baad title likhein.";
+    try{await col.doc(crypto.randomUUID()).set({title,cat:"Deegar",text:"",at:Date.now()});return "Save kar diya: "+title}catch{return "Save nahi hua."}
+  }
+  if(t.startsWith("search ")){const w=t.slice(7).trim(),f=items.filter(i=>(i.title+" "+i.text).toLowerCase().includes(w));return f.length?list(f):"Kuch nahi mila."}
+  if(t.includes("schedule"))return sched.length?[...sched].sort((a,b)=>a.time.localeCompare(b.time)).map(i=>i.time+" "+i.title).join("\n"):"Schedule khali hai.";
+  if(t.includes("due")||t.includes("baqi")){const d=new Date().toLocaleDateString("en-CA"),f=items.filter(i=>i.due&&!i.done&&i.due<=d);return f.length?"Ye kaam due hain:\n"+list(f):"Koi kaam due nahi."}
+  if(t.includes("kitn")||t.includes("total"))return "Total "+items.length+" entries, "+items.filter(i=>i.done).length+" mukammal.";
+  if(t.includes("time")||t.includes("waqt"))return "Abhi "+new Date().toLocaleTimeString("en-GB")+" hai.";
+  if(t.includes("salam")||t==="hi"||t==="hello")return "Salam "+(myName||"boss")+"! Kya madad karoon?";
+  return "Main ye samajhta hoon:\nadd doodh lana\nsearch college\nschedule\ndue\nkitni entries\ntime";
+}
+async function ask(){
+  const q=$("bin").value.trim();if(!q||!open)return;
+  $("bin").value="";bubble(q,"me");const a=await answer(q);if(!open)return;bubble(a);
+  if(talk&&window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(a))}
+  talk=false;
+}
+$("botbtn").onclick=()=>{$("bot").hidden=!$("bot").hidden;if(!$("blog").children.length)bubble("Salam boss! Main aapka robot hoon. \"help\" likhein.")};
+$("bsend").onclick=ask;$("bin").onkeydown=e=>{if(e.key==="Enter")ask()};
+let talk=false;
+if(SR){$("bmic").hidden=false;$("bmic").onclick=()=>{
+  window.speechSynthesis?.cancel();
+  const r=new SR();r.lang="en-IN";
+  r.onresult=e=>{talk=true;$("bin").value=e.results[0][0].transcript;ask()};
+  r.onerror=()=>bubble("Mic nahi chala. Mic ki ijazat check karein, ya likh kar poochein.");
+  try{r.start()}catch{bubble("Mic nahi chala.")}
+}}
+let myName="",count=0,tick;
+function greet(){
+  const h=new Date().getHours();
+  $("hello").textContent=(h<12?"Subah bakhair":h<17?"Dopahar bakhair":"Shaam bakhair")+(myName?", "+myName:"")+"!";
+}
+try{myName=localStorage.getItem("mera_name")||""}catch{}
+$("nm").value=myName;greet();
+$("nmsave").onclick=()=>{myName=$("nm").value.trim();try{localStorage.setItem("mera_name",myName)}catch{}greet();say("Naam save ho gaya.")};
+$("tgo").onclick=()=>{
+  const m=Number($("mins").value);if(!(m>0&&m<=180))return say("1 se 180 minute likhein.");
+  const end=Date.now()+m*6e4;clearInterval(tick);
+  const run=()=>{
+    const left=Math.max(0,Math.round((end-Date.now())/1000));
+    $("tleft").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+    if(!left){clearInterval(tick);$("tleft").textContent="Waqt poora!";if(window.speechSynthesis)speechSynthesis.speak(new SpeechSynthesisUtterance("Time is up"))}
+  };
+  run();tick=setInterval(run,1000);
+};
+$("tstop").onclick=()=>{clearInterval(tick);$("tleft").textContent=""};
+$("tas").onclick=()=>$("tas").textContent="Tasbeeh: "+(++count);
+$("tasr").onclick=()=>{count=0;$("tas").textContent="Tasbeeh: 0"};
+$("na").oninput=$("nb").oninput=$("op").onchange=()=>{
+  if($("na").value===""||$("nb").value==="")return $("res").textContent="=";
+  const a=Number($("na").value),b=Number($("nb").value),o=$("op").value;
+  $("res").textContent="= "+(o==="+"?a+b:o==="-"?a-b:o==="×"?a*b:b?a/b:"0 par taqseem nahi");
+};
+(async()=>{
+  const fail=()=>{$("gtext").textContent="Data load nahi ho saka. Browser ki storage on karke page dobara kholein.";say("Connection ka masla hai.")};
+  const t=setTimeout(fail,10000);
+  try{
+    const db=await window.claude.use("db"),user=await window.claude.use("user");
+    if(!db||!user){clearTimeout(t);return fail()}
+    col=db.collection("data/users/"+await user.id());
+    col.onSnapshot(s=>{
+      const l=s.docs.find(d=>d.id==="lock");
+      const all=s.docs.filter(d=>d.id!=="lock").map(d=>({...d.data(),id:d.id}));
+      items=all.filter(i=>i.kind!=="sched");sched=all.filter(i=>i.kind==="sched");
+      if(l)lock=l.data();else if(s.metadata&&s.metadata.fromCache)return;else lock=null;
+      clearTimeout(t);$("form").disabled=false;
+      if(open)draw();else gate();
+    },fail);
+  }catch{clearTimeout(t);fail()}
+})();
+</script>
+<script>
+const FP="mera_fp",rnd=()=>crypto.getRandomValues(new Uint8Array(32));
+const saved=()=>{try{return localStorage.getItem(FP)}catch{return null}};
+const fpShow=()=>$("fp").hidden=!(window.PublicKeyCredential&&saved()&&lock);
+new MutationObserver(fpShow).observe($("gtext"),{childList:true});
+new MutationObserver(fpShow).observe($("gate"),{attributes:true});
+$("fpset").onclick=async()=>{
+  try{
+    const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:"Mera Data"},user:{id:rnd(),name:"mera-data",displayName:"Mera Data"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"}}});
+    localStorage.setItem(FP,JSON.stringify([...new Uint8Array(c.rawId)]));say("Fingerprint set ho gaya.");
+  }catch{say("Fingerprint set nahi hua. HTTPS ya localhost aur phone ka screen lock zaroori hai.")}
+};
+$("fp").onclick=async()=>{
+  try{
+    await navigator.credentials.get({publicKey:{challenge:rnd(),allowCredentials:[{type:"public-key",id:new Uint8Array(JSON.parse(saved()))}],userVerification:"required"}});
+    show(true);
+  }catch{$("gmsg").textContent="Fingerprint nahi mila. Passcode likhein."}
+};
+</script>
+</body>
+</html>
