@@ -81,7 +81,7 @@ main{padding-bottom:90px}
 </head>
 <body>
 <main>
-<header><div><h1>mera_data</h1><p>secure personal vault</p></div><div class="row"><span id="clock"></span><select id="theme" aria-label="Rang"><option value="">Green</option><option value="#3fd8ff">Blue</option><option value="#ffb52e">Amber</option></select><button id="chg" hidden>Passcode badlein</button><button id="lockbtn" hidden>Lock karein</button></div></header>
+<header><div><h1>Private_Data</h1><p>secure personal vault</p></div><div class="row"><span id="clock"></span><select id="theme" aria-label="Rang"><option value="">Green</option><option value="#3fd8ff">Blue</option><option value="#ffb52e">Amber</option></select><button id="chg" hidden>Passcode badlein</button><button id="lockbtn" hidden>Lock karein</button></div></header>
 <div id="gate">
 <p id="gtext">Connect ho raha hai…</p>
 <input id="pin" type="password" placeholder="Passcode" aria-label="Passcode" autocomplete="off" disabled>
@@ -96,11 +96,10 @@ main{padding-bottom:90px}
 <progress id="bar" max="100" value="0" aria-label="Mukammal kaam"></progress>
 <p><span id="pct"></span></p>
 <p class="hint">Shortcuts: / search, n nayi entry, Esc lock</p>
-<p>Passwords ya bank card numbers na likhein.</p>
 <div id="alarm" role="alert" hidden></div>
-<details><summary>Rozana schedule</summary><div class="row"><input id="stime" type="time" aria-label="Waqt"><input id="stask" placeholder="Kaam" aria-label="Kaam" maxlength="120"><button id="sadd">Add</button></div><div id="slist"></div></details>
-<details><summary>Naam mode</summary><div class="row"><input id="nm" placeholder="Apna naam" aria-label="Apna naam" maxlength="30"><button id="nmsave">Naam save karein</button></div></details>
-<details><summary>Tools: timer, tasbeeh, calculator</summary>
+<details><summary>Daily Schedule</summary><div class="row"><input id="stime" type="time" aria-label="Waqt"><input id="stask" placeholder="Kaam" aria-label="Kaam" maxlength="120"><button id="sadd">Add</button></div><div id="slist"></div></details>
+<details><summary>Name mode</summary><div class="row"><input id="nm" placeholder="Apna naam" aria-label="Apna naam" maxlength="30"><button id="nmsave">Naam save karein</button></div></details>
+<details><summary>Tools: Timer, Tasbeeh, Calculator</summary>
 <div class="row"><input id="mins" type="number" min="1" max="180" value="25" aria-label="Minute"><button id="tgo">Study timer shuru</button><button id="tstop">Rokein</button><span id="tleft"></span></div>
 <div class="row"><button id="tas">Tasbeeh: 0</button><button id="tasr">Reset</button></div>
 <div class="row"><input id="na" type="number" aria-label="Pehla number"><select id="op" aria-label="Amal"><option>+</option><option>-</option><option>×</option><option>÷</option></select><input id="nb" type="number" aria-label="Doosra number"><span id="res">=</span></div>
@@ -108,14 +107,13 @@ main{padding-bottom:90px}
 <fieldset id="form" disabled>
 <input id="title" placeholder="Title" aria-label="Title" maxlength="120">
 <select id="cat" aria-label="Category"></select>
-<textarea id="text" rows="4" placeholder="Tafseel" aria-label="Tafseel" maxlength="5000"></textarea>
+<textarea id="text" rows="4" placeholder="Detail" aria-label="Detail" maxlength="5000"></textarea>
 <select id="pri" aria-label="Priority"><option value="1">Normal priority</option><option value="2">High priority</option><option value="0">Low priority</option></select>
 <span id="count"></span>
 <label for="due">Aakhri tareekh (zaroori nahi)</label><input id="due" type="date">
 <label for="photo">Photo</label><input id="photo" type="file" accept="image/*">
 <img id="prev" alt="Chuni hui photo" hidden><button id="nopic" hidden>Photo hatayein</button>
-<button id="mic" hidden>Bol kar likhein</button>
-<div class="row"><button class="main" id="save">Save karein</button><button id="cancel" hidden>Cancel</button></div>
+<div class="row"><button class="main" id="save">Save</button><button id="cancel" hidden>Cancel</button></div>
 </fieldset>
 <div class="row"><input id="q" placeholder="Search" aria-label="Search"><select id="filter" aria-label="Category filter"></select></div>
 <div class="row" style="margin-top:8px"><select id="sort" aria-label="Tarteeb"><option value="new">Naye pehle</option><option value="old">Purane pehle</option><option value="az">Title A se Z</option><option value="pri">Priority</option></select></div>
