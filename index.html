@@ -3,50 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mera Data</title>
-<meta name="claude:search" content="A private notebook for saving your own records. Add entries with a title, category and details, then search, filter, edit or delete them. Black and green hacker terminal style; a personal data keeper or notes app.">
+<title>StudySpace | Student Study Planner</title>
+<meta name="claude:search" content="A student-friendly study planner for class notes, subjects, assignments, deadlines, daily schedules and focused study sessions.">
 <style>
-:root{--bg:#050a07;--card:#0a130e;--ink:#c8f7d4;--soft:#72a883;--line:#1f4a2e;--acc:#35f06b;--bad:#ff6b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0b1220;--card:#121d30;--ink:#e6efff;--soft:#9fb0ca;--line:#2a3b58;--acc:#75a7ff;--bad:#ff7b7b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg) repeating-linear-gradient(transparent 0 3px,#35f06b08 3px 4px);color:var(--ink);font:15px/1.55 "JetBrains Mono",ui-monospace,Consolas,monospace}
-main{max-width:720px;margin:auto;padding:24px 16px}
-h1{margin:0;font-size:1.8rem;color:var(--acc);text-shadow:0 0 12px #35f06b80}
-h1::before{content:"> "}
-h1::after{content:"_";animation:b 1s steps(1) infinite}
+body{margin:0;background:radial-gradient(ellipse at top,#162642 0%,var(--bg) 55%);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:auto;padding:28px 18px}
+h1{margin:0;font-size:1.9rem;color:var(--acc);letter-spacing:-.04em}
+h1::before{content:""}
+h1::after{content:""}
 @keyframes b{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){h1::after{animation:none}}
 p{margin:4px 0 16px;color:var(--soft)}
-input,select,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:10px;width:100%}
+input,select,textarea,button{font:inherit;color:var(--ink);background:#0d1728;border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
 ::placeholder{color:var(--soft)}
-button{width:auto;cursor:pointer;color:var(--acc)}
+button{width:auto;cursor:pointer;color:var(--acc);font-weight:600;transition:.18s ease}
 button:hover{border-color:var(--acc)}
-.main{background:var(--acc);color:#03140a;border-color:var(--acc);font-weight:700}
+.main{background:var(--acc);color:#081426;border-color:var(--acc);font-weight:700}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-fieldset{border:1px solid var(--line);background:var(--card);padding:16px;margin:0 0 24px;display:grid;gap:10px;box-shadow:0 0 24px #35f06b1a}
+fieldset{border:1px solid var(--line);background:var(--card);padding:18px;margin:0 0 24px;display:grid;gap:12px;border-radius:14px;box-shadow:0 12px 32px #0003}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 #filter{max-width:190px}#q{flex:1;width:auto;min-width:160px}
-article{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);padding:12px 14px;margin-top:10px;overflow-wrap:anywhere}
-article h2{margin:0;font-size:1.05rem;color:var(--acc)}
+article{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:16px;margin-top:12px;overflow-wrap:anywhere;border-radius:12px}
+article h2{margin:0;font-size:1.08rem;color:var(--acc)}
 article h2::before{content:"$ "}
 article small{color:var(--soft)}
 article div.t{white-space:pre-wrap;margin:6px 0 10px}
 .del{color:var(--bad)}
 #msg{min-height:1.5em;margin:10px 0;color:var(--soft)}
 [hidden]{display:none!important}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
 header p{margin:0;font-size:.85rem}
-#gate{border:1px solid var(--acc);background:var(--card);padding:24px 16px;max-width:380px;margin:32px auto;display:grid;gap:10px;box-shadow:0 0 40px #35f06b26}
+#gate{border:1px solid var(--line);background:var(--card);padding:26px 20px;max-width:420px;margin:42px auto;display:grid;gap:12px;box-shadow:0 18px 45px #0005;border-radius:16px}
 #gate button{width:100%}
 #gate p{margin:0}
 #stats{display:flex;gap:8px;margin-bottom:16px}
-#stats div{flex:1;border:1px solid var(--line);background:var(--card);padding:8px 10px;color:var(--soft);font-size:.8rem}
-#stats b{display:block;font-size:1.4rem;color:var(--acc)}
+#stats div{flex:1;border:1px solid var(--line);background:var(--card);padding:12px 14px;color:var(--soft);font-size:.85rem;border-radius:12px}
+#stats b{display:block;font-size:1.65rem;color:var(--acc)}
 #clock{align-self:center;color:var(--soft);font-size:.85rem}
 #sort{max-width:190px}
 #chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #chips button{padding:4px 10px;font-size:.8rem}
-article.pin{border-color:var(--acc);box-shadow:0 0 18px #35f06b33}
+article.pin{border-color:var(--acc);box-shadow:0 0 18px #75a7ff22}
 @media (max-width:600px){
 main{padding:14px 12px}
 h1{font-size:1.4rem}
@@ -63,11 +63,11 @@ progress{width:100%;height:8px;accent-color:var(--acc)}
 #ok{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--acc);font-size:1.4rem;z-index:5}
 #count,.hint{color:var(--soft);font-size:.8rem}
 article img,#prev{max-width:100%;max-height:260px;display:block;margin:8px 0}
-details{border:1px solid var(--line);background:var(--card);padding:12px;margin-bottom:16px}
+details{border:1px solid var(--line);background:var(--card);padding:15px;margin-bottom:14px;border-radius:12px}
 summary{cursor:pointer;color:var(--acc)}
 details .row{margin-top:8px}
 #stime{width:auto}#stask{flex:1;width:auto;min-width:140px}
-#alarm{border:1px solid var(--acc);color:var(--acc);padding:10px;margin-bottom:12px}
+#alarm{border:1px solid var(--acc);color:var(--acc);padding:12px;margin-bottom:12px;border-radius:10px;background:var(--card)}
 header,header .row{flex-wrap:wrap}
 main{padding-bottom:90px}
 #botbtn{position:fixed;right:14px;bottom:0;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;font-size:1.7rem;border:2px solid var(--acc);z-index:3}
@@ -81,9 +81,9 @@ main{padding-bottom:90px}
 </head>
 <body>
 <main>
-<header><div><h1>Private_Data</h1><p>secure personal vault</p></div><div class="row"><span id="clock"></span><select id="theme" aria-label="Rang"><option value="">Green</option><option value="#3fd8ff">Blue</option><option value="#ffb52e">Amber</option></select><button id="chg" hidden>Passcode badlein</button><button id="lockbtn" hidden>Lock karein</button></div></header>
+<header><div><h1>StudySpace</h1><p>Your study planner, notes & focus space</p></div><div class="row"><span id="clock"></span><select id="theme" aria-label="Rang"><option value="">Green</option><option value="#3fd8ff">Blue</option><option value="#ffb52e">Amber</option></select><button id="chg" hidden>Passcode badlein</button><button id="lockbtn" hidden>Lock karein</button></div></header>
 <div id="gate">
-<p id="gtext">Connect ho raha hai…</p>
+<p id="gtext">Welcome to StudySpace</p>
 <input id="pin" type="password" placeholder="Passcode" aria-label="Passcode" autocomplete="off" disabled>
 <input id="pin2" type="password" placeholder="Passcode dobara" aria-label="Passcode dobara" autocomplete="off" hidden>
 <button class="main" id="unlock" disabled>Unlock</button>
@@ -92,38 +92,40 @@ main{padding-bottom:90px}
 </div>
 <div id="app" hidden>
 <p id="hello"></p>
-<div id="stats"><div><b id="n">0</b>Total entries</div><div><b id="w">0</b>Is hafte</div><div><b id="k">0</b>Categories</div></div>
+<div id="stats"><div><b id="n">0</b>Study notes</div><div><b id="w">0</b>Added this week</div><div><b id="k">0</b>Subjects</div></div>
 <progress id="bar" max="100" value="0" aria-label="Mukammal kaam"></progress>
 <p><span id="pct"></span></p>
-<p class="hint">Shortcuts: / search, n nayi entry, Esc lock</p>
+<p class="hint">Quick keys: / search notes · n new note · Esc lock screen</p>
+<p class="hint">Tip: Keep each note focused on one topic. Your notes are saved in this browser; the passcode is an access lock, not encryption. Avoid storing sensitive information.</p>
 <div id="alarm" role="alert" hidden></div>
-<details><summary>Daily Schedule</summary><div class="row"><input id="stime" type="time" aria-label="Waqt"><input id="stask" placeholder="Kaam" aria-label="Kaam" maxlength="120"><button id="sadd">Add</button></div><div id="slist"></div></details>
-<details><summary>Name mode</summary><div class="row"><input id="nm" placeholder="Apna naam" aria-label="Apna naam" maxlength="30"><button id="nmsave">Naam save karein</button></div></details>
-<details><summary>Tools: Timer, Tasbeeh, Calculator</summary>
-<div class="row"><input id="mins" type="number" min="1" max="180" value="25" aria-label="Minute"><button id="tgo">Study timer shuru</button><button id="tstop">Rokein</button><span id="tleft"></span></div>
-<div class="row"><button id="tas">Tasbeeh: 0</button><button id="tasr">Reset</button></div>
+<details><summary>📅 Daily study schedule</summary><div class="row"><input id="stime" type="time" aria-label="Waqt"><input id="stask" placeholder="Kaam" aria-label="Kaam" maxlength="120"><button id="sadd">Add</button></div><div id="slist"></div></details>
+<details><summary>👤 Student profile</summary><div class="row"><input id="nm" placeholder="Your name" aria-label="Your name" maxlength="30"><button id="nmsave">Save name</button></div></details>
+<details><summary>⏱️ Study tools: focus timer & calculator</summary>
+<div class="row"><input id="mins" type="number" min="1" max="180" value="25" aria-label="Minute"><button id="tgo">Start focus session</button><button id="tstop">Stop timer</button><span id="tleft"></span></div>
+<p class="hint">Try 25 minutes of focused study, then take a short break.</p>
 <div class="row"><input id="na" type="number" aria-label="Pehla number"><select id="op" aria-label="Amal"><option>+</option><option>-</option><option>×</option><option>÷</option></select><input id="nb" type="number" aria-label="Doosra number"><span id="res">=</span></div>
 </details>
 <fieldset id="form" disabled>
-<input id="title" placeholder="Title" aria-label="Title" maxlength="120">
+<input id="title" placeholder="Topic / note title" aria-label="Topic or note title" maxlength="120">
 <select id="cat" aria-label="Category"></select>
-<textarea id="text" rows="4" placeholder="Detail" aria-label="Detail" maxlength="5000"></textarea>
-<select id="pri" aria-label="Priority"><option value="1">Normal priority</option><option value="2">High priority</option><option value="0">Low priority</option></select>
+<textarea id="text" rows="5" placeholder="Write your class notes, key points, examples or questions..." aria-label="Study notes" maxlength="5000"></textarea>
+<select id="pri" aria-label="Priority"><option value="1">Normal importance</option><option value="2">Important — revise soon</option><option value="0">Extra reading</option></select>
 <span id="count"></span>
-<label for="due">Aakhri tareekh (zaroori nahi)</label><input id="due" type="date">
-<label for="photo">Photo</label><input id="photo" type="file" accept="image/*">
+<label for="due">Due date / exam date (optional)</label><input id="due" type="date">
+<label for="photo">Attach a page or diagram (optional)</label><input id="photo" type="file" accept="image/*">
 <img id="prev" alt="Chuni hui photo" hidden><button id="nopic" hidden>Photo hatayein</button>
-<div class="row"><button class="main" id="save">Save</button><button id="cancel" hidden>Cancel</button></div>
+<button id="mic" hidden>Bol kar likhein</button>
+<div class="row"><button class="main" id="save">Save study note</button><button id="cancel" hidden>Cancel</button></div>
 </fieldset>
-<div class="row"><input id="q" placeholder="Search" aria-label="Search"><select id="filter" aria-label="Category filter"></select></div>
-<div class="row" style="margin-top:8px"><select id="sort" aria-label="Tarteeb"><option value="new">Naye pehle</option><option value="old">Purane pehle</option><option value="az">Title A se Z</option><option value="pri">Priority</option></select></div>
+<div class="row"><input id="q" placeholder="Search topics and notes..." aria-label="Search study notes"><select id="filter" aria-label="Category filter"></select></div>
+<div class="row" style="margin-top:8px"><select id="sort" aria-label="Tarteeb"><option value="new">Recently added</option><option value="old">Oldest first</option><option value="az">Topic A–Z</option><option value="pri">Importance</option></select></div>
 <div id="chips"></div>
 <div id="msg" role="status">Load ho raha hai…</div>
-<button id="undo" hidden>Delete wapas laayein</button>
+<button id="undo" hidden>Undo delete</button>
 <div id="list"></div>
-<button id="botbtn" aria-label="Robot assistant">🤖</button>
-<div id="bot" hidden><div id="blog" aria-live="polite"></div><div class="row"><input id="bin" placeholder="Robot se poochein" aria-label="Robot se poochein"><button id="bmic" aria-label="Bol kar poochein" hidden>🎤</button><button id="bsend">Bhejein</button></div></div>
-<div class="row" style="margin-top:20px"><button id="fpset">Fingerprint set karein</button><button id="exp">Backup download</button><button id="imp">Backup restore</button><input id="file" type="file" accept=".json" hidden></div>
+<button id="botbtn" aria-label="Study helper">💡</button>
+<div id="bot" hidden><div id="blog" aria-live="polite"></div><div class="row"><input id="bin" placeholder="Ask about your saved notes..." aria-label="Ask study helper"><button id="bmic" aria-label="Bol kar poochein" hidden>🎤</button><button id="bsend">Ask</button></div></div>
+<div class="row" style="margin-top:20px"><button id="fpset">Set device passkey</button><button id="exp">Export study backup</button><button id="imp">Import backup</button><input id="file" type="file" accept=".json" hidden></div>
 </div>
 </main>
 <script>
@@ -141,7 +143,13 @@ main{padding-bottom:90px}
 </script>
 <script>
 const $=id=>document.getElementById(id);
-const cats=["Zaati","College","Trading","Business","Gym","Deegar"];
+const PK_TZ="Asia/Karachi";
+const pkTime=()=>new Intl.DateTimeFormat("en-GB",{timeZone:PK_TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
+const pkClock=()=>new Intl.DateTimeFormat("en-US",{timeZone:PK_TZ,hour:"numeric",minute:"2-digit",hour12:true}).format(new Date());
+const pkDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:PK_TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const pkDateTime=(value)=>new Intl.DateTimeFormat("en-GB",{timeZone:PK_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(value));
+const pkHour=()=>Number(new Intl.DateTimeFormat("en-GB",{timeZone:PK_TZ,hour:"2-digit",hourCycle:"h23"}).format(new Date()));
+const cats=["Mathematics","Science","English","Computer","Urdu","Assignments","Exam Preparation","Other"];
 for(const c of cats)$("cat").add(new Option(c));
 $("filter").add(new Option("Sab categories",""));
 for(const c of cats)$("filter").add(new Option(c));
@@ -159,7 +167,7 @@ function draw(){
   const so=$("sort").value;
   show.sort((a,b)=>!!b.pin-!!a.pin||(so==="pri"?(b.pri??1)-(a.pri??1):so==="az"?a.title.localeCompare(b.title):so==="old"?a.at-b.at:b.at-a.at));
   const dc=items.filter(i=>i.done).length,pc=items.length?Math.round(dc/items.length*100):0;
-  $("bar").value=pc;$("pct").textContent=dc+" mukammal ("+pc+"%)";
+  $("bar").value=pc;$("pct").textContent=dc+" notes completed ("+pc+"%)";
   $("chips").replaceChildren(...cats.filter(c=>items.some(i=>i.cat===c)).map(c=>{
     const x=el("button",c+" ("+items.filter(i=>i.cat===c).length+")");
     x.onclick=()=>{$("filter").value=$("filter").value===c?"":c;draw()};return x;
@@ -182,11 +190,11 @@ function draw(){
     const sp=el("button","Sunao");
     sp.onclick=()=>{if(!window.speechSynthesis)return say("Is browser mein awaaz nahi chalti.");speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(i.title+". "+i.text))};
     r.append(sp,pn,cp,e,d);
-    const today=new Date().toLocaleDateString("en-CA");
-    a.append(el("h2",i.title),...(i.due?[el("div","Due: "+i.due.split("-").reverse().join("/"),!i.done&&i.due<=today?"late":"")]:[]),el("small",(i.pri===2?"High priority, ":i.pri===0?"Low priority, ":"")+i.cat+", "+new Date(i.at).toLocaleDateString("en-GB")),el("div",i.text,"t"),...(String(i.img||"").startsWith("data:image/")?[Object.assign(new Image(),{src:i.img,alt:i.title})]:[]),r);
+    const today=pkDate();
+    a.append(el("h2",i.title),...(i.due?[el("div","Due: "+i.due.split("-").reverse().join("/"),!i.done&&i.due<=today?"late":"")]:[]),el("small",(i.pri===2?"High priority, ":i.pri===0?"Low priority, ":"")+i.cat+", "+pkDateTime(i.at)),el("div",i.text,"t"),...(String(i.img||"").startsWith("data:image/")?[Object.assign(new Image(),{src:i.img,alt:i.title})]:[]),r);
     return a;
   }));
-  say(show.length?show.length+" entries":items.length?"Koi match nahi mila.":"Abhi kuch save nahi hai. Upar se pehli entry add karein.");
+  say(show.length?show.length+" study notes":items.length?"No matching study notes found.":"No study notes yet. Add your first topic above.");
 }
 function reset(){edit=null;$("title").value=$("text").value=$("due").value="";$("pri").value="1";$("count").textContent="";setPic("");$("cancel").hidden=true}
 $("cancel").onclick=reset;
@@ -206,7 +214,7 @@ try{$("theme").value=localStorage.getItem("mera_theme")||"";paint($("theme").val
 $("q").oninput=$("filter").onchange=$("sort").onchange=()=>{if(col)draw()};
 $("save").onclick=async()=>{
   const title=$("title").value.trim();
-  if(!title){say("Pehle title likhein.");return}
+  if(!title){say("Please add a topic or note title first.");return}
   const data={title,cat:$("cat").value,text:$("text").value,due:$("due").value,img:pic,pri:Number($("pri").value),at:Date.now()};
   const old=items.find(i=>i.id===edit);if(old){data.at=old.at;data.pin=!!old.pin;data.done=!!old.done}
   $("save").disabled=true;
@@ -244,9 +252,9 @@ function arm(){clearTimeout(idle);if(open)idle=setTimeout(()=>show(false),3e5)}
 for(const ev of ["pointerdown","keydown","scroll"])addEventListener(ev,arm,{passive:true});
 $("lockbtn").onclick=()=>{show(false);gate()};
 $("chg").onclick=()=>{lock=null;show(false);gate()};
-setInterval(()=>$("clock").textContent=new Date().toLocaleTimeString("en-GB"),1000);
+setInterval(()=>$("clock").textContent=pkClock()+" PKT",1000);
 function gate(){
-  $("gtext").textContent=lock?"Vault locked hai. Passcode likhein.":"Naya passcode banayein (kam az kam 4 characters).";
+  $("gtext").textContent=lock?"StudySpace is locked. Enter your passcode.":"Create a passcode (at least 4 characters).";
   $("pin2").hidden=!!lock;$("unlock").textContent=lock?"Unlock":"Lock set karein";
   $("pin").disabled=$("unlock").disabled=false;
 }
@@ -288,7 +296,7 @@ $("sadd").onclick=async()=>{
 };
 let rung="";
 setInterval(()=>{
-  const now=new Date().toTimeString().slice(0,5);
+  const now=pkTime().slice(0,5);
   if(!open||rung===now)return;
   const due=sched.filter(t=>t.time===now);if(!due.length)return;
   rung=now;const msg=due.map(t=>t.title).join(", ");
@@ -312,11 +320,11 @@ async function answer(q){
   }
   if(t.startsWith("search ")){const w=t.slice(7).trim(),f=items.filter(i=>(i.title+" "+i.text).toLowerCase().includes(w));return f.length?list(f):"Kuch nahi mila."}
   if(t.includes("schedule"))return sched.length?[...sched].sort((a,b)=>a.time.localeCompare(b.time)).map(i=>i.time+" "+i.title).join("\n"):"Schedule khali hai.";
-  if(t.includes("due")||t.includes("baqi")){const d=new Date().toLocaleDateString("en-CA"),f=items.filter(i=>i.due&&!i.done&&i.due<=d);return f.length?"Ye kaam due hain:\n"+list(f):"Koi kaam due nahi."}
-  if(t.includes("kitn")||t.includes("total"))return "Total "+items.length+" entries, "+items.filter(i=>i.done).length+" mukammal.";
+  if(t.includes("due")||t.includes("baqi")){const d=pkDate(),f=items.filter(i=>i.due&&!i.done&&i.due<=d);return f.length?"Ye kaam due hain:\n"+list(f):"Koi kaam due nahi."}
+  if(t.includes("kitn")||t.includes("total"))return "Total "+items.length+" study notes, "+items.filter(i=>i.done).length+" mukammal.";
   if(t.includes("time")||t.includes("waqt"))return "Abhi "+new Date().toLocaleTimeString("en-GB")+" hai.";
-  if(t.includes("salam")||t==="hi"||t==="hello")return "Salam "+(myName||"boss")+"! Kya madad karoon?";
-  return "Main ye samajhta hoon:\nadd doodh lana\nsearch college\nschedule\ndue\nkitni entries\ntime";
+  if(t.includes("salam")||t==="hi"||t==="hello")return "Hello "+(myName||"student")+"! How can I help with your study notes?";
+  return "Main ye samajhta hoon:\nadd doodh lana\nsearch college\nschedule\ndue\nkitni study notes\ntime";
 }
 async function ask(){
   const q=$("bin").value.trim();if(!q||!open)return;
@@ -334,14 +342,14 @@ if(SR){$("bmic").hidden=false;$("bmic").onclick=()=>{
   r.onerror=()=>bubble("Mic nahi chala. Mic ki ijazat check karein, ya likh kar poochein.");
   try{r.start()}catch{bubble("Mic nahi chala.")}
 }}
-let myName="",count=0,tick;
+let myName="",tick;
 function greet(){
-  const h=new Date().getHours();
-  $("hello").textContent=(h<12?"Subah bakhair":h<17?"Dopahar bakhair":"Shaam bakhair")+(myName?", "+myName:"")+"!";
+  const h=pkHour();
+  $("hello").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+(myName?", "+myName:"")+"!";
 }
 try{myName=localStorage.getItem("mera_name")||""}catch{}
 $("nm").value=myName;greet();
-$("nmsave").onclick=()=>{myName=$("nm").value.trim();try{localStorage.setItem("mera_name",myName)}catch{}greet();say("Naam save ho gaya.")};
+$("nmsave").onclick=()=>{myName=$("nm").value.trim();try{localStorage.setItem("mera_name",myName)}catch{}greet();say("Student name saved.")};
 $("tgo").onclick=()=>{
   const m=Number($("mins").value);if(!(m>0&&m<=180))return say("1 se 180 minute likhein.");
   const end=Date.now()+m*6e4;clearInterval(tick);
@@ -353,8 +361,6 @@ $("tgo").onclick=()=>{
   run();tick=setInterval(run,1000);
 };
 $("tstop").onclick=()=>{clearInterval(tick);$("tleft").textContent=""};
-$("tas").onclick=()=>$("tas").textContent="Tasbeeh: "+(++count);
-$("tasr").onclick=()=>{count=0;$("tas").textContent="Tasbeeh: 0"};
 $("na").oninput=$("nb").oninput=$("op").onchange=()=>{
   if($("na").value===""||$("nb").value==="")return $("res").textContent="=";
   const a=Number($("na").value),b=Number($("nb").value),o=$("op").value;
